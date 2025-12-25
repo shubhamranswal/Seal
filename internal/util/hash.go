@@ -1,9 +1,11 @@
 package util
 
-import "crypto/sha256"
+import (
+	"crypto/sha256"
+)
 
-// Sum returns the SHA-256 digest of the input.
-func Sum(data []byte) []byte {
-	h := sha256.Sum256(data)
-	return h[:]
+// HashSHA256 returns the SHA-256 hash of data.
+func HashSHA256(data []byte) []byte {
+	sum := sha256.Sum256(data)
+	return sum[:]
 }
